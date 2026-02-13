@@ -1,0 +1,23 @@
+{
+  "name": "l910-framework",
+  "version": "1.0.0",
+  "description": "Минималистичный веб-фреймворк для Node.js (аналог Express) для управления расписанием концертов",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "framework",
+    "web",
+    "http",
+    "router",
+    "middleware",
+    "concerts"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

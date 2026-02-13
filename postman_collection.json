@@ -1,0 +1,313 @@
+{
+  "info": {
+    "name": "L910 Framework - Concert Schedule API",
+    "description": "REST API для управления расписанием концертов",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Concerts",
+      "item": [
+        {
+          "name": "GET All Concerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/concerts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts"]
+            }
+          }
+        },
+        {
+          "name": "GET Concert by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/concerts/c1a2b3c4-5678-9012-3456-789012345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts", "c1a2b3c4-5678-9012-3456-789012345678"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Concert (with body)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"artistId\": \"a1b2c3d4-1111-2222-3333-444444444444\",\n  \"title\": \"Summer Rock Festival 2024\",\n  \"venue\": \"Central Park\",\n  \"date\": \"2024-08-20T18:00:00.000Z\",\n  \"ticketPrice\": 55.00,\n  \"availableSeats\": 5000,\n  \"isSoldOut\": false,\n  \"genres\": [\"rock\", \"alternative\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/concerts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Concert (random data)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/concerts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts"]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Concert (full)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"artistId\": \"b2c3d4e5-2222-3333-4444-555555555555\",\n  \"title\": \"Updated Concert Title\",\n  \"venue\": \"New Arena\",\n  \"date\": \"2024-09-15T20:00:00.000Z\",\n  \"ticketPrice\": 80.00,\n  \"availableSeats\": 2000,\n  \"isSoldOut\": false,\n  \"genres\": [\"electronic\", \"house\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/concerts/c1a2b3c4-5678-9012-3456-789012345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts", "c1a2b3c4-5678-9012-3456-789012345678"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Update Concert (partial)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketPrice\": 65.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/concerts/c1a2b3c4-5678-9012-3456-789012345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts", "c1a2b3c4-5678-9012-3456-789012345678"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Concert (non-idempotent - empty body)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/concerts/c1a2b3c4-5678-9012-3456-789012345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts", "c1a2b3c4-5678-9012-3456-789012345678"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Concert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/concerts/h7i8j9k0-1234-5678-9012-345678901234",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["concerts", "h7i8j9k0-1234-5678-9012-345678901234"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artists",
+      "item": [
+        {
+          "name": "GET All Artists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/artists",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists"]
+            }
+          }
+        },
+        {
+          "name": "GET Artist by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/artists/a1b2c3d4-1111-2222-3333-444444444444",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists", "a1b2c3d4-1111-2222-3333-444444444444"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Artist (with body)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Rising Band\",\n  \"country\": \"USA\",\n  \"foundedYear\": 2020,\n  \"isActive\": true,\n  \"genres\": [\"indie\", \"alternative\"],\n  \"upcomingConcerts\": 5,\n  \"lastPerformance\": \"2024-05-01T19:00:00.000Z\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/artists",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Artist (random data)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/artists",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists"]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Artist (full)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Band Name\",\n  \"country\": \"Canada\",\n  \"foundedYear\": 2019,\n  \"isActive\": true,\n  \"genres\": [\"rock\", \"pop\"],\n  \"upcomingConcerts\": 10,\n  \"lastPerformance\": \"2024-06-01T20:00:00.000Z\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/artists/a1b2c3d4-1111-2222-3333-444444444444",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists", "a1b2c3d4-1111-2222-3333-444444444444"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Update Artist (partial)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/artists/a1b2c3d4-1111-2222-3333-444444444444",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists", "a1b2c3d4-1111-2222-3333-444444444444"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Artist (non-idempotent - empty body)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/artists/a1b2c3d4-1111-2222-3333-444444444444",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists", "a1b2c3d4-1111-2222-3333-444444444444"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Artist",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/artists/d4e5f6g7-4444-5555-6666-777777777777",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["artists", "d4e5f6g7-4444-5555-6666-777777777777"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
